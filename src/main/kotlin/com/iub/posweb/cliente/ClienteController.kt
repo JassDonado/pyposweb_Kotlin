@@ -1,0 +1,49 @@
+package com.iub.posweb.cliente
+
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.*
+
+@RestController
+@RequestMapping("/api/clientes")
+class ClienteController(
+    private val service: ClienteService
+) {
+    @GetMapping
+    fun listar(): ResponseEntity<List<ClienteResponse>> {
+        val clientes = service.listar().map { toResponse(it) }
+        return ResponseEntity.ok(clientes)
+    }
+
+    @GetMapping("/{id}")
+    fun obtener(@PathVariable id: Long): ResponseEntity<ClienteResponse> {
+        val cliente = service.obtenerPorId(id)
+        return ResponseEntity.ok(toResponse(cliente))
+    }
+
+    @PostMapping
+    fun crear(@RequestBody request: ClienteRequest): ResponseEntity<ClienteResponse> {
+        val cliente = service.crear(request)
+        return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(cliente))
+    }
+
+    @PutMapping("/{id}")
+    fun actualizar(@PathVariable id: Long, @RequestBody request: ClienteRequest): ResponseEntity<ClienteResponse> {
+        val cliente = service.actualizar(id, request)
+        return ResponseEntity.ok(toResponse(cliente))
+    }
+
+    @DeleteMapping("/{id}")
+    fun eliminar(@PathVariable id: Long): ResponseEntity<Void> {
+        service.eliminar(id)
+        return ResponseEntity.noContent().build()
+    }
+
+    private fun toResponse(c: Cliente) = ClienteResponse(
+        id = c.id,
+        nombre = c.nombre,
+        telefono = c.telefono,
+        email = c.email,
+        direccion = c.direccion
+    )
+}
