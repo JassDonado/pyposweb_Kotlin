@@ -1,11 +1,13 @@
 package com.iub.posweb.config
 
-import com.iub.posweb.menu.Categoria
-import com.iub.posweb.menu.CategoriaRepository
-import com.iub.posweb.mesa.Mesa
-import com.iub.posweb.mesa.MesaRepository
-import com.iub.posweb.usuario.Usuario
-import com.iub.posweb.usuario.UsuarioRepository
+import com.iub.posweb.model.MesaEstado
+import com.iub.posweb.model.RolUsuario
+import com.iub.posweb.model.Categoria
+import com.iub.posweb.repository.CategoriaRepository
+import com.iub.posweb.model.Mesa
+import com.iub.posweb.repository.MesaRepository
+import com.iub.posweb.model.Usuario
+import com.iub.posweb.repository.UsuarioRepository
 import org.springframework.boot.CommandLineRunner
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Component
@@ -24,7 +26,7 @@ class DataInitializer(
                 nombre = "Administrador"
                 email = "admin@posweb.com"
                 password = passwordEncoder.encode("admin123")
-                rol = "ADMIN"
+                rol = RolUsuario.ADMIN
             }
             usuarioRepository.save(admin)
 
@@ -32,7 +34,7 @@ class DataInitializer(
                 nombre = "Cajero"
                 email = "cajero@posweb.com"
                 password = passwordEncoder.encode("cajero123")
-                rol = "CAJERO"
+                rol = RolUsuario.CAJERO
             }
             usuarioRepository.save(cajero)
         }
@@ -61,8 +63,8 @@ class DataInitializer(
             for (i in 1..10) {
                 val mesa = Mesa().apply {
                     numero = i.toString()
-                    capacidad =             if (i <= 4L) 2 else 4
-                    estado = "DISPONIBLE"
+                    capacidad = if (i <= 4) 2 else 4
+                    estado = MesaEstado.DISPONIBLE
                 }
                 mesaRepository.save(mesa)
             }
