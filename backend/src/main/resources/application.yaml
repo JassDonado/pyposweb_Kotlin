@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: posweb
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/posweb
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  secret: posweb-secret-key-2026-this-must-be-at-least-256-bits-long-for-hs256
+  expiration: 86400000

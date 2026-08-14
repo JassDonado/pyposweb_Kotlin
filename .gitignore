@@ -1,40 +1,54 @@
-HELP.md
-.gradle
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
+# ============================================
+# POSWEB - gitignore raiz
+# ============================================
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+# ---------- Backend (Kotlin / Gradle) ----------
+backend/.gradle/
+backend/build/
+backend/.idea/
+backend/.kotlin/
+backend/out/
+backend/bin/
 *.iml
 *.ipr
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
+*.iws
+# Base de datos SQLite antigua (el proyecto usa MySQL ahora)
+backend/posweb.db
+# Scripts SQL auxiliares (la BD canonical es database/posweb.sql)
+backend/db/
+# Ruta local del JDK (específica de cada máquina)
+backend/gradle.properties
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# ---------- Frontend (React / Vite) ----------
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
 
-### VS Code ###
-.vscode/
+# ---------- Generales ----------
+# Registros
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-### Kotlin ###
-.kotlin
+# Entornos / secretos
+.env
+.env.*
+!.env.example
+
+# IDE / editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
