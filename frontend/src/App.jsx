@@ -15,6 +15,7 @@ import Clientes from "./pages/Clientes";
 import Usuarios from "./pages/Usuarios";
 import Inventario from "./pages/Inventario";
 import Proveedores from "./pages/Proveedores";
+import Compras from "./pages/Compras";
 import Reportes from "./pages/Reportes";
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
                     <Route path="/clientes" element={<Clientes />} />
                     <Route path="/inventario" element={<Inventario />} />
                     <Route path="/proveedores" element={<Proveedores />} />
+                    <Route path="/compras" element={<Compras />} />
                     <Route path="/usuarios" element={<Usuarios />} />
                     <Route path="/reportes" element={<Reportes />} />
                 </Route>

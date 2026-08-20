@@ -3,6 +3,8 @@ package com.iub.posweb.service
 import com.iub.posweb.dto.VentaDiariaResponse
 import com.iub.posweb.dto.VentaPorMetodoPagoResponse
 import com.iub.posweb.dto.ProductoMasVendidoResponse
+import com.iub.posweb.dto.ClienteFrecuenteResponse
+import com.iub.posweb.dto.IngresoMensualResponse
 import com.iub.posweb.model.Factura
 import com.iub.posweb.model.MetodoPago
 import com.iub.posweb.repository.FacturaRepository
@@ -82,4 +84,25 @@ class ReporteService(
         }
         return productoMap.values.sortedByDescending { it.cantidadVendida }
     }
+
+    fun clientesFrecuentes(): List<ClienteFrecuenteResponse> =
+        facturaRepository.clientesFrecuentes().map { row ->
+            ClienteFrecuenteResponse(
+                clienteId = row[0] as Long?,
+                nombre = row[1] as String?,
+                email = row[2] as String?,
+                cantidadPedidos = row[3] as Long,
+                totalComprado = row[4] as BigDecimal
+            )
+        }
+
+    fun ingresosMensuales(): List<IngresoMensualResponse> =
+        facturaRepository.ingresosMensuales().map { row ->
+            IngresoMensualResponse(
+                anio = (row[0] as Number).toInt(),
+                mes = (row[1] as Number).toInt(),
+                total = row[2] as BigDecimal,
+                cantidadPedidos = row[3] as Long
+            )
+        }
 }

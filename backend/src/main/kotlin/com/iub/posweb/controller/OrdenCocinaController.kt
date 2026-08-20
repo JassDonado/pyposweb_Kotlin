@@ -29,6 +29,12 @@ class OrdenCocinaController(
         return ResponseEntity.ok(ordenes.map { toResponse(it) })
     }
 
+    @GetMapping("/historial")
+    fun historial(): ResponseEntity<List<OrdenCocinaResponse>> {
+        val ordenes = service.listarHistorial()
+        return ResponseEntity.ok(ordenes.map { toResponse(it) })
+    }
+
     @GetMapping("/ordenes/{id}")
     fun obtener(@PathVariable id: Long): ResponseEntity<OrdenCocinaResponse> {
         val orden = service.obtenerPorId(id)
@@ -77,6 +83,8 @@ class OrdenCocinaController(
                 }
             )
         },
-        estado = o.estado.name
+        estado = o.estado.name,
+        createdAt = o.createdAt,
+        updatedAt = o.updatedAt
     )
 }

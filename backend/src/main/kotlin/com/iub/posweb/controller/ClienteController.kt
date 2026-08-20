@@ -16,8 +16,12 @@ class ClienteController(
     private val service: ClienteService
 ) {
     @GetMapping
-    fun listar(): ResponseEntity<List<ClienteResponse>> {
-        val clientes = service.listar().map { toResponse(it) }
+    fun listar(@RequestParam(required = false) q: String?): ResponseEntity<List<ClienteResponse>> {
+        val clientes = if (!q.isNullOrBlank()) {
+            service.buscar(q).map { toResponse(it) }
+        } else {
+            service.listar().map { toResponse(it) }
+        }
         return ResponseEntity.ok(clientes)
     }
 

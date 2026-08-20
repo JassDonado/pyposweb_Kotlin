@@ -500,6 +500,236 @@ textarea {
   color: var(--text-h);
 }
 
+.input-readonly {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text);
+  cursor: default;
+}
+
+.btn-xs {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.form-total {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.form-value {
+  padding: 9px 10px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.compra-detalle {
+  align-items: end;
+}
+
+/* ---------- Compras: layout ---------- */
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detalles-seccion {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.detalles-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.detalles-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.detalles-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detalle-fila {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--bg);
+}
+
+.detalle-campos {
+  display: grid;
+  grid-template-columns: 2fr 100px 120px 120px;
+  gap: 10px;
+  align-items: end;
+}
+
+@media (max-width: 768px) {
+  .detalle-campos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.detalle-fila .btn {
+  margin-top: 8px;
+}
+
+.detalles-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Compras: historial ---------- */
+
+.compras-historial {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compra-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.compra-item:hover {
+  border-color: var(--accent-border);
+}
+
+.compra-item-expanded {
+  border-color: var(--accent-border);
+}
+
+.compra-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.compra-item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compra-item-id {
+  font-weight: 700;
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.compra-item-proveedor {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.compra-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compra-item-total {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.compra-item-fecha {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.compra-item-toggle {
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.compra-item-detalle {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.compra-nota {
+  font-size: 13px;
+  color: var(--text);
+  font-style: italic;
+  margin: 10px 0;
+}
+
+.compra-acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Search bar ---------- */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.search-bar input:focus {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
 /* ---------- Botones ---------- */
 
 .btn {

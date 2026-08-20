@@ -22,4 +22,10 @@ interface FacturaRepository : JpaRepository<Factura, Long> {
 
     @Query("SELECT f FROM Factura f WHERE f.createdAt BETWEEN :inicio AND :fin")
     fun findByCreatedAtBetween(@Param("inicio") inicio: LocalDateTime, @Param("fin") fin: LocalDateTime): List<Factura>
+
+    @Query("SELECT f.pedido.cliente.id, f.pedido.cliente.nombre, f.pedido.cliente.email, COUNT(f), COALESCE(SUM(f.total), 0) FROM Factura f WHERE f.pedido.cliente IS NOT NULL GROUP BY f.pedido.cliente.id, f.pedido.cliente.nombre, f.pedido.cliente.email ORDER BY COUNT(f) DESC")
+    fun clientesFrecuentes(): List<Array<Any>>
+
+    @Query("SELECT FUNCTION('YEAR', f.createdAt), FUNCTION('MONTH', f.createdAt), COALESCE(SUM(f.total), 0), COUNT(f) FROM Factura f GROUP BY FUNCTION('YEAR', f.createdAt), FUNCTION('MONTH', f.createdAt) ORDER BY FUNCTION('YEAR', f.createdAt) DESC, FUNCTION('MONTH', f.createdAt) DESC")
+    fun ingresosMensuales(): List<Array<Any>>
 }

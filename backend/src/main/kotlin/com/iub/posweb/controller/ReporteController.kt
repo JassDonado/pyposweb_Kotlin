@@ -3,6 +3,8 @@ package com.iub.posweb.controller
 import com.iub.posweb.dto.VentaDiariaResponse
 import com.iub.posweb.dto.VentaPorMetodoPagoResponse
 import com.iub.posweb.dto.ProductoMasVendidoResponse
+import com.iub.posweb.dto.ClienteFrecuenteResponse
+import com.iub.posweb.dto.IngresoMensualResponse
 import com.iub.posweb.service.ReporteService
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
@@ -51,5 +53,15 @@ class ReporteController(
         val inicioDate = LocalDate.parse(inicio)
         val finDate = LocalDate.parse(fin)
         return ResponseEntity.ok(service.productosPorFecha(inicioDate, finDate))
+    }
+
+    @GetMapping("/clientes-frecuentes")
+    fun clientesFrecuentes(): ResponseEntity<List<ClienteFrecuenteResponse>> {
+        return ResponseEntity.ok(service.clientesFrecuentes())
+    }
+
+    @GetMapping("/ingresos-mensuales")
+    fun ingresosMensuales(): ResponseEntity<List<IngresoMensualResponse>> {
+        return ResponseEntity.ok(service.ingresosMensuales())
     }
 }

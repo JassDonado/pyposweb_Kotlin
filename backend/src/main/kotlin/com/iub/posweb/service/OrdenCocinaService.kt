@@ -16,6 +16,8 @@ class OrdenCocinaService(
 ) {
     fun listar(): List<OrdenCocina> = repository.findAll()
 
+    fun listarHistorial(): List<OrdenCocina> = repository.findAllByOrderByCreatedAtDesc()
+
     fun listarPorEstado(estado: OrdenCocinaEstado): List<OrdenCocina> = repository.findByEstado(estado)
 
     fun listarPendientes(): List<OrdenCocina> = repository.findByEstado(OrdenCocinaEstado.PENDIENTE)

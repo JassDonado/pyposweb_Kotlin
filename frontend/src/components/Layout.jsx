@@ -12,6 +12,7 @@ const NAV_ITEMS = [
     { to: "/clientes", label: "Clientes", icon: "👤", roles: ["ADMIN", "CAJERO", "MESERO"] },
     { to: "/inventario", label: "Inventario", icon: "📦", roles: ["ADMIN", "CAJERO"] },
     { to: "/proveedores", label: "Proveedores", icon: "🚚", roles: ["ADMIN"] },
+    { to: "/compras", label: "Compras", icon: "🛒", roles: ["ADMIN"] },
     { to: "/usuarios", label: "Usuarios", icon: "👥", roles: ["ADMIN"] },
     { to: "/reportes", label: "Reportes", icon: "📊", roles: ["ADMIN"] }
 ];

@@ -60,6 +60,7 @@ class SecurityConfig(
                     .requestMatchers(HttpMethod.DELETE, "/api/mesas/**").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/api/clientes/**").hasRole("ADMIN")
                     .requestMatchers("/api/proveedores/**").hasRole("ADMIN")
+                    .requestMatchers("/api/compras/**").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.POST, "/api/inventario/**").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.PUT, "/api/inventario/**").hasRole("ADMIN")
                     .requestMatchers("/api/reportes/**").hasRole("ADMIN")

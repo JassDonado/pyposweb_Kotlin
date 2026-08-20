@@ -8,6 +8,8 @@ function Reportes() {
     const [metodoPago, setMetodoPago] = useState([]);
     const [topProductos, setTopProductos] = useState([]);
     const [productosPeriodo, setProductosPeriodo] = useState([]);
+    const [clientesFrecuentes, setClientesFrecuentes] = useState([]);
+    const [ingresosMensuales, setIngresosMensuales] = useState([]);
 
     const [inicio, setInicio] = useState("");
     const [fin, setFin] = useState("");
@@ -18,15 +20,19 @@ function Reportes() {
     useEffect(() => {
         const load = async () => {
             try {
-                const [venta, metodo, top] = await Promise.all([
+                const [venta, metodo, top, clientes, ingresos] = await Promise.all([
                     api.get("/reportes/ventas-diarias"),
                     api.get("/reportes/ingresos-por-metodo-pago"),
-                    api.get("/reportes/productos-mas-vendidos")
+                    api.get("/reportes/productos-mas-vendidos"),
+                    api.get("/reportes/clientes-frecuentes"),
+                    api.get("/reportes/ingresos-mensuales")
                 ]);
 
                 setVentaDiaria(venta);
                 setMetodoPago(metodo || []);
                 setTopProductos(top || []);
+                setClientesFrecuentes(clientes || []);
+                setIngresosMensuales(ingresos || []);
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -207,6 +213,68 @@ function Reportes() {
                                     <td>{producto.productoNombre}</td>
                                     <td>{producto.cantidadVendida}</td>
                                     <td>{fmtMoney(producto.totalIngresos)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
+            </div>
+
+            <div className="card">
+                <div className="card-header">
+                    <h2>Clientes frecuentes</h2>
+                </div>
+
+                {clientesFrecuentes.length === 0 ? (
+                    <p className="empty">Aún no hay clientes con pedidos registrados.</p>
+                ) : (
+                    <table className="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Email</th>
+                                <th>Pedidos</th>
+                                <th>Total comprado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {clientesFrecuentes.map((c) => (
+                                <tr key={c.clienteId}>
+                                    <td>{c.nombre}</td>
+                                    <td>{c.email || "—"}</td>
+                                    <td>{c.cantidadPedidos}</td>
+                                    <td>{fmtMoney(c.totalComprado)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
+            </div>
+
+            <div className="card">
+                <div className="card-header">
+                    <h2>Ingresos mensuales</h2>
+                </div>
+
+                {ingresosMensuales.length === 0 ? (
+                    <p className="empty">Aún no hay ingresos registrados.</p>
+                ) : (
+                    <table className="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Año</th>
+                                <th>Mes</th>
+                                <th>Pedidos</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {ingresosMensuales.map((i) => (
+                                <tr key={`${i.anio}-${i.mes}`}>
+                                    <td>{i.anio}</td>
+                                    <td>{String(i.mes).padStart(2, "0")}</td>
+                                    <td>{i.cantidadPedidos}</td>
+                                    <td>{fmtMoney(i.total)}</td>
                                 </tr>
                             ))}
                         </tbody>

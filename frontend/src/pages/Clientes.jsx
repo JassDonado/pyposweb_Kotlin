@@ -18,17 +18,33 @@ function Clientes() {
     const [historial, setHistorial] = useState(null);
     const [historialCliente, setHistorialCliente] = useState(null);
     const [cargandoHistorial, setCargandoHistorial] = useState(false);
+    const [busqueda, setBusqueda] = useState("");
+    const [busquedaActiva, setBusquedaActiva] = useState("");
 
-    const cargar = () => {
-        api.get("/clientes")
+    const cargar = (q) => {
+        const url = q ? `/clientes?q=${encodeURIComponent(q)}` : "/clientes";
+        api.get(url)
             .then((data) => setClientes(data || []))
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     };
 
     useEffect(() => {
-        cargar();
+        cargar("");
     }, []);
+
+    const buscar = () => {
+        setLoading(true);
+        setBusquedaActiva(busqueda);
+        cargar(busqueda);
+    };
+
+    const limpiarBusqueda = () => {
+        setBusqueda("");
+        setBusquedaActiva("");
+        setLoading(true);
+        cargar("");
+    };
 
     const iniciarEdicion = (cliente) => {
         setEditando(cliente.id);
@@ -62,7 +78,7 @@ function Clientes() {
                 await api.post("/clientes", body);
             }
             limpiarForm();
-            await cargar();
+            cargar(busquedaActiva);
         } catch (err) {
             setError(err.message);
         }
@@ -72,7 +88,7 @@ function Clientes() {
         if (!window.confirm(`¿Eliminar a "${cliente.nombre}"?`)) return;
         try {
             await api.delete(`/clientes/${cliente.id}`);
-            await cargar();
+            cargar(busquedaActiva);
         } catch (err) {
             setError(err.message);
         }
@@ -161,6 +177,26 @@ function Clientes() {
                 <p className="empty">No hay clientes.</p>
             ) : (
                 <div className="card">
+                    <div className="card-header">
+                        <h2>Lista de clientes</h2>
+                    </div>
+                    <div className="search-bar">
+                        <input
+                            type="text"
+                            placeholder="Buscar por nombre o email..."
+                            value={busqueda}
+                            onChange={(e) => setBusqueda(e.target.value)}
+                            onKeyDown={(e) => e.key === "Enter" && buscar()}
+                        />
+                        <button className="btn btn-primary btn-sm" onClick={buscar}>
+                            Buscar
+                        </button>
+                        {busquedaActiva && (
+                            <button className="btn btn-ghost btn-sm" onClick={limpiarBusqueda}>
+                                Limpiar
+                            </button>
+                        )}
+                    </div>
                     <table className="table">
                         <thead>
                             <tr>

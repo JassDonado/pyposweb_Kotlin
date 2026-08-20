@@ -19,3 +19,18 @@ data class ProductoMasVendidoResponse(
     val cantidadVendida: Long,
     val totalIngresos: BigDecimal
 )
+
+data class ClienteFrecuenteResponse(
+    val clienteId: Long?,
+    val nombre: String?,
+    val email: String?,
+    val cantidadPedidos: Long,
+    val totalComprado: BigDecimal
+)
+
+data class IngresoMensualResponse(
+    val anio: Int,
+    val mes: Int,
+    val total: BigDecimal,
+    val cantidadPedidos: Long
+)

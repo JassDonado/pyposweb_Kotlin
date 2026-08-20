@@ -3,6 +3,7 @@ package com.iub.posweb.controller
 import com.iub.posweb.dto.ProductoRequest
 import com.iub.posweb.dto.ProductoResponse
 import com.iub.posweb.service.ProductoService
+import com.iub.posweb.repository.InventarioRepository
 import com.iub.posweb.model.Producto
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -12,11 +13,18 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @RequestMapping("/api/productos")
 class ProductoController(
-    private val service: ProductoService
+    private val service: ProductoService,
+    private val inventarioRepository: InventarioRepository
 ) {
     @GetMapping
     fun listar(@RequestParam(required = false) activos: Boolean?): ResponseEntity<List<ProductoResponse>> {
         val productos = if (activos == true) service.listarActivos() else service.listar()
+        return ResponseEntity.ok(productos.map { toResponse(it) })
+    }
+
+    @GetMapping("/proveedor/{proveedorId}")
+    fun listarPorProveedor(@PathVariable proveedorId: Long): ResponseEntity<List<ProductoResponse>> {
+        val productos = inventarioRepository.productosPorProveedor(proveedorId)
         return ResponseEntity.ok(productos.map { toResponse(it) })
     }
 

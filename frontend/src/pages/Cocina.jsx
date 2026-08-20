@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
+import { fmtFecha } from "../services/utils";
 
 const ORDEN_ESTADOS = {
     PENDIENTE: "badge-warning",
@@ -23,12 +24,13 @@ const ACCION_LABEL = {
 };
 
 function Cocina() {
+    const [tab, setTab] = useState("activas");
     const [ordenes, setOrdenes] = useState([]);
     const [filtro, setFiltro] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
 
-    const cargar = (estado) => {
+    const cargarActivas = (estado) => {
         const url = estado ? `/cocina/ordenes?estado=${estado}` : "/cocina/ordenes/pendientes";
         api.get(url)
             .then((data) => setOrdenes(data || []))
@@ -36,9 +38,21 @@ function Cocina() {
             .finally(() => setLoading(false));
     };
 
+    const cargarHistorial = () => {
+        setLoading(true);
+        api.get("/cocina/historial")
+            .then((data) => setOrdenes(data || []))
+            .catch((err) => setError(err.message))
+            .finally(() => setLoading(false));
+    };
+
     useEffect(() => {
-        cargar(filtro);
-    }, [filtro]);
+        if (tab === "activas") {
+            cargarActivas(filtro);
+        } else {
+            cargarHistorial();
+        }
+    }, [tab, filtro]);
 
     const avanzar = async (orden) => {
         const siguiente = SIGUIENTE[orden.estado];
@@ -46,7 +60,7 @@ function Cocina() {
 
         try {
             await api.patch(`/cocina/ordenes/${orden.id}/estado`, { estado: siguiente });
-            await cargar(filtro);
+            cargarActivas(filtro);
         } catch (err) {
             setError(err.message);
         }
@@ -56,7 +70,7 @@ function Cocina() {
         if (!window.confirm(`¿Cancelar la orden de cocina #${orden.id}?`)) return;
         try {
             await api.patch(`/cocina/ordenes/${orden.id}/estado`, { estado: "CANCELADO" });
-            await cargar(filtro);
+            cargarActivas(filtro);
         } catch (err) {
             setError(err.message);
         }
@@ -72,14 +86,31 @@ function Cocina() {
 
             {error && <div className="alert alert-error">{error}</div>}
 
-            <div className="filter-bar">
-                <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
-                    <option value="">Pendientes</option>
-                    <option value="EN_PREPARACION">En preparación</option>
-                    <option value="LISTO">Listas</option>
-                    <option value="CANCELADO">Canceladas</option>
-                </select>
+            <div className="tab-bar">
+                <button
+                    className={`tab ${tab === "activas" ? "tab-active" : ""}`}
+                    onClick={() => { setTab("activas"); setFiltro(""); }}
+                >
+                    Activas
+                </button>
+                <button
+                    className={`tab ${tab === "historial" ? "tab-active" : ""}`}
+                    onClick={() => setTab("historial")}
+                >
+                    Historial
+                </button>
             </div>
+
+            {tab === "activas" && (
+                <div className="filter-bar">
+                    <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+                        <option value="">Pendientes</option>
+                        <option value="EN_PREPARACION">En preparación</option>
+                        <option value="LISTO">Listas</option>
+                        <option value="CANCELADO">Canceladas</option>
+                    </select>
+                </div>
+            )}
 
             {loading ? (
                 <p>Cargando…</p>
@@ -101,6 +132,13 @@ function Cocina() {
                                 </span>
                             </div>
 
+                            {tab === "historial" && orden.createdAt && (
+                                <p className="cocina-meta">
+                                    Creada: {fmtFecha(orden.createdAt)}
+                                    {orden.updatedAt && ` · Actualizada: ${fmtFecha(orden.updatedAt)}`}
+                                </p>
+                            )}
+
                             {orden.pedido?.clienteNombre && (
                                 <p className="cocina-cliente">
                                     Cliente: {orden.pedido.clienteNombre}
@@ -120,25 +158,27 @@ function Cocina() {
                                 <p className="cocina-nota">📝 {orden.pedido.nota}</p>
                             )}
 
-                            <div className="cocina-acciones">
-                                <button
-                                    className="btn btn-primary"
-                                    disabled={!SIGUIENTE[orden.estado]}
-                                    onClick={() => avanzar(orden)}
-                                >
-                                    {ACCION_LABEL[orden.estado]}
-                                </button>
-
-                                {(orden.estado === "PENDIENTE" ||
-                                    orden.estado === "EN_PREPARACION") && (
+                            {tab === "activas" && (
+                                <div className="cocina-acciones">
                                     <button
-                                        className="btn btn-danger"
-                                        onClick={() => cancelar(orden)}
+                                        className="btn btn-primary"
+                                        disabled={!SIGUIENTE[orden.estado]}
+                                        onClick={() => avanzar(orden)}
                                     >
-                                        Cancelar
+                                        {ACCION_LABEL[orden.estado]}
                                     </button>
-                                )}
-                            </div>
+
+                                    {(orden.estado === "PENDIENTE" ||
+                                        orden.estado === "EN_PREPARACION") && (
+                                        <button
+                                            className="btn btn-danger"
+                                            onClick={() => cancelar(orden)}
+                                        >
+                                            Cancelar
+                                        </button>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

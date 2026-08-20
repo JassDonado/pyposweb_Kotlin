@@ -1,15 +1,10 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import { isAdmin } from "../services/utils";
 
 function Inventario() {
-    const admin = isAdmin();
-
     const [items, setItems] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
-
-    const [form, setForm] = useState({ inventarioId: "", tipo: "ENTRADA", cantidad: "", motivo: "" });
 
     const cargar = () => {
         api.get("/inventario")
@@ -21,23 +16,6 @@ function Inventario() {
     useEffect(() => {
         cargar();
     }, []);
-
-    const registrarMovimiento = async (e) => {
-        e.preventDefault();
-
-        try {
-            await api.post("/inventario/movimiento", {
-                inventarioId: Number(form.inventarioId),
-                tipo: form.tipo,
-                cantidad: Number(form.cantidad),
-                motivo: form.motivo || null
-            });
-            setForm({ inventarioId: "", tipo: "ENTRADA", cantidad: "", motivo: "" });
-            await cargar();
-        } catch (err) {
-            setError(err.message);
-        }
-    };
 
     const bajoStock = items.filter((item) => item.cantidad <= item.cantidadMinima);
     const conStock = items.filter((item) => item.cantidad > item.cantidadMinima);
@@ -93,64 +71,6 @@ function Inventario() {
             <p className="page-subtitle">Control de existencias</p>
 
             {error && <div className="alert alert-error">{error}</div>}
-
-            {admin && (
-                <div className="card">
-                    <h2>Registrar movimiento</h2>
-                    <form onSubmit={registrarMovimiento} className="form form-inline">
-                        <div className="form-field">
-                            <label>Producto</label>
-                            <select
-                                value={form.inventarioId}
-                                onChange={(e) => setForm({ ...form, inventarioId: e.target.value })}
-                                required
-                            >
-                                <option value="">Seleccionar…</option>
-                                {items.map((item) => (
-                                    <option key={item.id} value={item.id}>
-                                        {item.productoNombre || `#${item.id}`}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-
-                        <div className="form-field">
-                            <label>Tipo</label>
-                            <select
-                                value={form.tipo}
-                                onChange={(e) => setForm({ ...form, tipo: e.target.value })}
-                            >
-                                <option value="ENTRADA">Entrada</option>
-                                <option value="SALIDA">Salida</option>
-                                <option value="AJUSTE">Ajuste</option>
-                            </select>
-                        </div>
-
-                        <div className="form-field">
-                            <label>Cantidad</label>
-                            <input
-                                type="number"
-                                min="0"
-                                step="0.01"
-                                value={form.cantidad}
-                                onChange={(e) => setForm({ ...form, cantidad: e.target.value })}
-                                required
-                            />
-                        </div>
-
-                        <div className="form-field form-field-grow">
-                            <label>Motivo</label>
-                            <input
-                                type="text"
-                                value={form.motivo}
-                                onChange={(e) => setForm({ ...form, motivo: e.target.value })}
-                            />
-                        </div>
-
-                        <button type="submit" className="btn btn-primary">Registrar</button>
-                    </form>
-                </div>
-            )}
 
             <h2 className="section-title">⚠️ Bajo stock</h2>
             {loading ? <p>Cargando…</p> : mostrarItems(bajoStock)}

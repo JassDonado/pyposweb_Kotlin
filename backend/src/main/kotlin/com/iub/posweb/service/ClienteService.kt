@@ -22,6 +22,9 @@ class ClienteService(
 ) {
     fun listar(): List<Cliente> = repository.findAll()
 
+    fun buscar(q: String): List<Cliente> =
+        repository.findByNombreContainingIgnoreCaseOrEmailContainingIgnoreCase(q, q)
+
     fun obtenerPorId(id: Long): Cliente =
         repository.findById(id)
             .orElseThrow { RecursoNoEncontradoException("Cliente no encontrado con id: $id") }
